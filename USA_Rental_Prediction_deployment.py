@@ -73,7 +73,7 @@ elif page == "Data analysis":
         
         for col in df.columns :
             fig = px.histogram(df , x = col )
-            st.plotly_chart(fig, use_column_width="stretch")
+            st.plotly_chart(fig, width="stretch")
         
 
     with analysis_type[1]:
@@ -82,19 +82,19 @@ elif page == "Data analysis":
         df_trend = df.groupby('month')['price'].mean().reset_index()
         fig_1 = px.line(df_trend, x='month', y='price', title="Rental Price Trends Over Time")
         fig_1.update_xaxes(type='category')
-        st.plotly_chart(fig_1,use_column_width="stretch")
+        st.plotly_chart(fig_1,width="stretch")
 
 
         df_grouped = df.groupby('bedrooms')['price'].mean().sort_values(ascending = False).reset_index()
         fig_2 = px.bar(df_grouped, x="bedrooms", y="price", title="Mean Rental Price per Bedroom",text_auto='.2s') 
         fig_2.update_xaxes(type='category')
-        st.plotly_chart(fig_2,use_column_width="stretch")
+        st.plotly_chart(fig_2,width="stretch")
 
 
         state_expensive = df.groupby('state')['price'].mean().sort_values(ascending=False).head(10).reset_index()
         fig_top_state = px.bar(state_expensive, x='state', y='price',title="Top 10 Most Expensive States (Average Rent)",text_auto='.2s',color='price',color_continuous_scale='Reds')
         fig_top_state.update_layout(xaxis={'categoryorder':'total descending'})
-        st.plotly_chart(fig_top_state,use_column_width="stretch")
+        st.plotly_chart(fig_top_state,width="stretch")
 
 
 
@@ -106,7 +106,7 @@ elif page == "Data analysis":
         fig_3 = px.bar(df_summary, x="bedrooms", y="price", color="year", barmode="group",title=" Average Price by Bedroom Count",text_auto='.3s',labels={"price": "Avg Rent ($)", "bedrooms": "Bedrooms"})
         fig_3.update_layout(xaxis={'categoryorder':'total descending'})
         fig_3.update_xaxes(type='category')
-        st.plotly_chart(fig_3,use_container_width="stretch")
+        st.plotly_chart(fig_3,width="stretch")
 
 
         
@@ -116,7 +116,7 @@ elif page == "Data analysis":
         df_grouped['year'] = df_grouped['year'].astype(str)
         fig_4 = px.bar(df_grouped, x="state", y="price",color="year", barmode="group",title="2018 vs 2019 Rent by State",text_auto='.3s',labels={"price": "Avg Rent ($)", "state": "State", "year": "Year"})
         fig_4.update_layout(xaxis={'categoryorder':'total descending'})
-        st.plotly_chart(fig_4,use_container_width="stretch")
+        st.plotly_chart(fig_4,width="stretch")
     
 
 # --- Page 3: Prediction ---
