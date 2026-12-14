@@ -7,5 +7,5 @@ xgboost
 catboost
 joblib
 pillow
-category-encoders
+category-encoders==2.6.4
 pyarrow
